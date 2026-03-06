@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bcpgdeqs1no8t"]
+
+[ext_resource type="Script" uid="uid://bw446dx1aygae" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://c61b1jswajols" path="res://xr_origin.tscn" id="2_h2yge"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7dm0k"]
+size = Vector3(5, 0.1, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ig7tw"]
+size = Vector3(5, 0.1, 5)
+
+[node name="Main" type="Node3D" unique_id=1746621081]
+script = ExtResource("1_0xm2m")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2055275894]
+transform = Transform3D(-0.96029365, -0.2789703, 0.00340845, 0, 0.012217055, 0.9999254, -0.27899113, 0.960222, -0.011731961, 0, 0, 0)
+light_color = Color(0.9999996, 0.98723716, 0.5463078, 1)
+shadow_enabled = true
+
+[node name="XROrigin3D" parent="." unique_id=1524473073 instance=ExtResource("2_h2yge")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=917385074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1701449203]
+shape = SubResource("BoxShape3D_7dm0k")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D" unique_id=1549180526]
+mesh = SubResource("BoxMesh_ig7tw")

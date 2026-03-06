@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c61b1jswajols"]
+
+[ext_resource type="PackedScene" uid="uid://bq86r4yll8po" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_fullglove_low.tscn" id="1_jw5w6"]
+[ext_resource type="PackedScene" uid="uid://xqimcf20s2jp" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_fullglove_low.tscn" id="2_rturn"]
+
+[node name="XROrigin3D" type="XROrigin3D" unique_id=1524473073]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="." unique_id=1185613138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+
+[node name="left" type="XRController3D" parent="." unique_id=674934990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 1, -0.3)
+tracker = &"left_hand"
+
+[node name="LeftHand" parent="left" unique_id=2058133093 instance=ExtResource("1_jw5w6")]
+
+[node name="right" type="XRController3D" parent="." unique_id=1619089613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1, -0.3)
+tracker = &"right_hand"
+
+[node name="RightHand" parent="right" unique_id=61688214 instance=ExtResource("2_rturn")]
